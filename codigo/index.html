@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Un Año Nuevo contigo</title>
+    <meta name="claude:search" content="Videojuego 3D romántico para el navegador, en español. Una pareja camina por la arena de Playa Cavancha, Iquique, descubre recuerdos escondidos y llega a un punto frente al mar donde empieza una escena final con fuegos artificiales y un mensaje de Año Nuevo. Se juega con WASD o con joystick táctil." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#1b1430" />
+    <meta property="og:title" content="Un Año Nuevo contigo" />
+    <meta property="og:description" content="Aunque estemos lejos, quiero que vivamos este momento juntos." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff6f8f' d='M12 20.6C6 16 2.8 12.800 2.8 8.900A4.900 4.900 0 017.700 4c1.800 0 3.300.9 4.300 2.400C13 4.900 14.500 4 16.300 4a4.900 4.900 0 014.900 4.900c0 3.900-3.200 7.100-9.200 11.700z'/%3E%3C/svg%3E" />
+    <script>
+      // Si el juego no puede arrancar, la pantalla de carga lo dice en vez de quedarse para siempre.
+      (function () {
+        function aviso(texto) { var e = document.querySelector('.espera'); if (e) { e.style.padding = '24px'; e.style.textAlign = 'center'; e.textContent = texto; } }
+        addEventListener('error', function (ev) {
+          var t = ev.target;
+          if (t && t.tagName === 'SCRIPT') { var f = function () { aviso('Falta un archivo del juego: ' + t.src.split('/').pop() + '. Vuelve a subir la carpeta assets.'); }; document.querySelector('.espera') ? f() : addEventListener('DOMContentLoaded', f); }
+        }, true);
+        setTimeout(function () { aviso('Está tardando más de lo normal. Revisa tu conexión y recarga la página.'); }, 60000);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" />
+    <style>html,body{margin:0;background:#1b1430;color:#fff3e4}.espera{position:fixed;inset:0;display:grid;place-content:center;background:linear-gradient(#2a1c48,#7b3658 52%,#e07b56 78%,#f7b267);font:400 26px/1.2 Gloock,Georgia,serif}</style>
+  </head>
+  <body>
+    <div id="root"><div class="espera">Preparando nuestra playa</div></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>
