@@ -28,13 +28,12 @@ export function Overlay() {
 function Loading() { const { progress } = useProgress(), p = Math.max(6, Math.min(100, progress)); return (<div className="loading" role="status"><p>Preparando nuestra playa</p><div className="meter"><i style={{ width: `${p}%` }} /></div></div>); }
 
 function Title() {
-  const { me, set } = useGame();
+  const { set } = useGame();
   const start = () => { audio.unlock(); runtime.finalTime = 0; set({ phase: 'opening', found: [], card: null, holding: false, gazing: false }); };
   return (<div className="title">
     <h1>UN AÑO NUEVO <span>CONTIGO</span></h1>
     <p className="lead">Aunque estemos lejos, quiero que vivamos este momento juntos. <Heart /></p>
     <button className="cta" onClick={start}>COMENZAR NUESTRA AVENTURA</button>
-    <div className="who" role="radiogroup" aria-label="¿A quién quieres mover?"><span>Quiero caminar como</span>{(['ella', 'el'] as const).map((w) => <button key={w} role="radio" aria-checked={me === w} onClick={() => set({ me: w })}>{w === 'ella' ? 'Ella' : 'Él'}</button>)}</div>
     <p className="place">Playa Cavancha, Iquique</p>
   </div>);
 }

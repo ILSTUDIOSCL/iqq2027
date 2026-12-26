@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
 import { CharacterRig, RIGS } from '../../systems/CharacterRig';
-import { applyCouplePoses, HOLD, raised, ROUTES } from '../../systems/CouplePoses';
+import { applyCouplePoses, CLASP, HOLD, raised, REST, ROUTES } from '../../systems/CouplePoses';
 import { audio } from '../../systems/AudioManager';
 import { runtime } from '../../systems/runtime';
 import { U } from '../../world/uniforms';
@@ -17,7 +17,7 @@ export function Couple({ shadows }: { shadows: boolean }) {
   const el = useMemo(() => new CharacterRig('el', a, true), [a]), ella = useMemo(() => new CharacterRig('ella', b, true), [b]);
   // las sombras se encienden o apagan sin volver a construir a los personajes
   useEffect(() => { for (const r of [el, ella]) r.root.traverse((o) => { const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh) m.castShadow = shadows; }); }, [el, ella, shadows]);
-  if (import.meta.env.DEV) runtime.rigs = { el, ella, routes: ROUTES, hold: HOLD, raised };
+  if (import.meta.env.DEV) runtime.rigs = { el, ella, routes: ROUTES, hold: HOLD, clasp: CLASP, rest: REST, raised };
   useEffect(() => () => el.dispose(), [el]); useEffect(() => () => ella.dispose(), [ella]);
   useFrame(() => {
     const dt = runtime.dt, r = runtime.actors, S = THREE.MathUtils.smoothstep, still = Math.max(S(runtime.hug, 0, 0.3), S(runtime.side, 0, 0.3));

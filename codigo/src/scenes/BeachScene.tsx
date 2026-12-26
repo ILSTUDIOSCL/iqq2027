@@ -46,17 +46,17 @@ function steady(raw: number) { const d = Math.min(raw, 0.05); if (Math.abs(d - p
 function GameLoop() {
   const s = useMemo(() => ({ player: new CharacterController(), mate: new CompanionController(), walk: 0, arrived: 0, near: 0, bored: 0, armed: true, prev: 'loading' }), []);
   const phase = useGame((g) => g.phase), run = useGame((g) => g.run);
-  useEffect(() => { if (phase === 'opening') { resetWalk(); audio.setMood('paseo', 4); } if (phase !== 'special') game().set({ ready: false }); if (phase === 'special') { s.arrived = 0; audio.setMood('emotivo', 3); } if (phase === 'explore') { s.player.reset(); s.mate.reset(s.mate.sideSign); audio.setMood('paseo', 3); } }, [phase, s]);
+  useEffect(() => { if (phase === 'opening') { resetWalk(); audio.setMood('paseo', 4); } if (phase !== 'special') game().set({ ready: false }); if (phase === 'special') { s.arrived = 0; audio.setMood('emotivo', 3); } if (phase === 'explore') { s.player.reset(); s.mate.reset(); audio.setMood('paseo', 3); } }, [phase, s]);
   useEffect(() => { if (phase === 'final') resetFinal(); }, [run, phase]);
   useFrame((_, raw) => {
     runtime.dt = steady(raw);
-    const dt = runtime.dt, g = game(), me = runtime.actors[g.me], mate = runtime.actors[g.me === 'el' ? 'ella' : 'el']; U.uTime.value += dt;
+    const dt = runtime.dt, g = game(), me = runtime.actors.ella, mate = runtime.actors.el; U.uTime.value += dt;
     const { el, ella } = runtime.actors, k = (v: number, t: number, r: number) => v + (t - v) * (1 - Math.exp(-r * dt));
     if (s.prev !== g.phase) { if (g.phase === 'explore') s.armed = s.prev === 'opening'; s.prev = g.phase; }
     if (g.phase === 'explore') {
       const i = runtime.input; let ix = i.x, iy = i.y; const active = Math.hypot(ix, iy) > 0.08; if (active && g.gazing) g.set({ gazing: false, card: null }); if (g.gazing) ix = iy = 0;
       s.player.update(me, ix, iy, i.run, runtime.camYaw, dt, g.holding ? undefined : { x: mate.pos.x, z: mate.pos.z, r: 0.12 }); s.mate.update(mate, me, g.holding, dt);
-      const sep = Math.hypot(el.pos.x - ella.pos.x, el.pos.z - ella.pos.z); runtime.hands = k(runtime.hands, g.holding && sep < 0.95 ? 1 : 0, 5); if (g.holding && sep > 3.2) g.set({ holding: false });
+      const sep = Math.hypot(el.pos.x - ella.pos.x, el.pos.z - ella.pos.z); runtime.hands = k(runtime.hands, g.holding && sep < 0.95 && s.mate.beside ? 1 : 0, 5); if (g.holding && sep > 3.2) g.set({ holding: false });
       runtime.hug = Math.max(0, runtime.hug - dt / 0.9); runtime.side = Math.max(0, runtime.side - dt / 0.9); runtime.kiss = k(runtime.kiss, 0, 5); runtime.kissFlow = 0;
       // quien espera mira a su pareja; al caminar se miran de vez en cuando
       s.walk = active ? s.walk + dt : 0; s.bored += dt; const glance = Math.sin(s.bored * 0.55) > 0.35;

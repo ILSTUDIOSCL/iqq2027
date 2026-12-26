@@ -6,12 +6,12 @@ import { runtime } from './runtime';
 
 /** Detección real de proximidad: distancia en metros entre quien juega y cada objeto. */
 export function nearest(): MemoryId | null {
-  const g = game(), p = runtime.actors[g.me].pos; let best: MemoryId | null = null, bd = Infinity;
+  const g = game(), p = runtime.actors.ella.pos; let best: MemoryId | null = null, bd = Infinity;
   for (const m of MEMORIES) { if (g.found.includes(m.id) && m.id !== 'mirador' && m.id !== 'manos') continue; const d = Math.hypot(p.x - m.p[0], p.z - m.p[1]); if (d < m.r && d < bd) { bd = d; best = m.id; } }
   return best;
 }
 export const SPECIAL_RADIUS = 2.1;
-export const distanceToSpecial = () => { const p = runtime.actors[game().me].pos; return Math.hypot(p.x - SPECIAL[0], p.z - SPECIAL[1]); };
+export const distanceToSpecial = () => { const p = runtime.actors.ella.pos; return Math.hypot(p.x - SPECIAL[0], p.z - SPECIAL[1]); };
 
 /** Ejecuta la acción del objeto cercano. */
 export function interact() {

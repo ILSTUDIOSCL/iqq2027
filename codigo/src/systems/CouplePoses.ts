@@ -15,15 +15,26 @@ export const SIDE_GAP = 0.36, FREE_GAP = 0.73;
 export const SIDE_SLIP = 0.03;
 /**
  * Cómo se inclinan al abrazarse, en radianes [cabeceo, giro, ladeo]. Él se agacha hacia ella y ella se estira hacia él,
- * así el pecho y las mejillas quedan juntos y no solo las caderas.
+ * así quedan frente con frente, y no solo con las caderas juntas.
  */
 export const HOLD = {
-  // separación, y cuánto se corre ella hacia el mar: los pies se intercalan y las caras quedan mejilla con mejilla
-  gap: 0.296, slip: 0.12,
-  el: { low: 0.10, mid: 0.17, reach: -0.3, neck: [0.12, -0.1, -0.06], head: [0.03, -0.1, -0.06] },
-  ella: { low: 0.08, mid: 0.12, reach: -0.3, neck: [-0.05, -0.4, 0.05], head: [-0.1, -0.4, 0.10] },
+  // separación, y cuánto se corre ella hacia el mar: los pies se intercalan y las narices no chocan
+  gap: 0.31, slip: 0.03,
+  el: { low: 0.05, mid: 0.07, reach: -0.3, neck: [0.12, 0, -0.05], head: [0.14, 0, -0.08] },
+  ella: { low: 0.02, mid: 0.0, reach: -0.1, lift: 0.08, neck: [0.0, 0, -0.05], head: [0.04, 0, -0.08] },
   /** el beso: se inclinan en sentidos opuestos hasta juntar los labios */
   kiss: { gap: 0.30, slip: 0.027, el: { low: 0.09, mid: 0.17, neck: [0.05, 0, -0.14], head: [0.03, 0, -0.26] }, ella: { low: 0.05, mid: 0.07, neck: [-0.14, 0, -0.14], head: [-0.20, 0, -0.26] } },
+};
+/** Dónde descansan las manos de ella: `at` va del hombro (0) al cuello (1); lo demás, en metros: [hacia afuera, arriba, adelante]. */
+export const REST = {
+  Left: { at: 0.75, wrist: [0.062, 0.095, 0.10], knuckles: [0.05, 0.125, 0.02], palm: [-1, 0, -0.1], pole: [1, -0.6, -0.6], curl: [0.55, 0.6, -0.1] },
+  Right: { at: 0.3, wrist: [0.022, 0.10, 0.065], knuckles: [-0.006, 0.123, -0.015], palm: [-0.15, -1, -0.1], pole: [1, -0.6, -0.6], curl: [0.4, 0.35, -0.1] },
+};
+/** Cómo se toman de la mano: inclinación de los dedos, separación de las palmas y cierre [falange, punta, pulgar]. */
+export const CLASP = {
+  height: 0.815, ahead: 0.05, across: 0,
+  his: { lean: 0.8, fwd: 0, up: 0.65, off: 0.004, y: 0, turn: 0.25, curl: [0.68, 0.95, 0.1] },
+  her: { lean: 0.35, fwd: 0, up: 0.75, off: 0.004, y: 0, turn: 0.25, curl: [0.75, 0.8, 0.1] },
 };
 type Side = 'Left' | 'Right';
 /** lugar sobre el cuerpo del otro: altura, ángulo (0 pecho, + su izquierda, 180 espalda) y separación de la ropa */
@@ -33,10 +44,10 @@ export interface Route { path: Spot[]; turn: number; dip: number }
 
 /** Altura en metros sobre el cuerpo del otro; ángulo en grados: 0 pecho, + su izquierda, 180 espalda. */
 export const ROUTES: Record<'hisRight' | 'hisLeft' | 'herLeft' | 'herRight' | 'shoulder' | 'waist' | 'chest', Route> = {
-  hisRight: { path: [[1.02, 56, 0.24], [1.04, 95, 0.17], [1.05, 125, 0.07], [1.05, 150, 0.004]], turn: 1, dip: -0.02 },
-  hisLeft: { path: [[1.06, -56, 0.24], [1.10, -95, 0.17], [1.13, -120, 0.08], [1.13, -140, 0.008]], turn: -1, dip: 0.02 },
-  herLeft: { path: [[1.36, -62, 0.24], [1.54, -88, 0.18], [1.50, -114, 0.11], [1.40, -140, 0.012]], turn: -1, dip: -0.05 },
-  herRight: { path: [[1.32, 62, 0.24], [1.49, 88, 0.18], [1.49, 114, 0.11], [1.39, 136, 0.012]], turn: 1, dip: -0.05 },
+  hisRight: { path: [[1.00, 56, 0.24], [1.00, 95, 0.17], [1.00, 125, 0.07], [1.00, 150, 0.004]], turn: 1, dip: -0.02 },
+  hisLeft: { path: [[1.04, -56, 0.24], [1.05, -95, 0.17], [1.07, -120, 0.08], [1.07, -140, 0.008]], turn: -1, dip: 0.02 },
+  herLeft: { path: [[1.20, -40, 0.22], [1.36, -46, 0.15], [1.46, -56, 0.07], [1.47, -70, 0.006]], turn: -1, dip: 0.0 },
+  herRight: { path: [[1.18, 40, 0.22], [1.34, 46, 0.15], [1.45, 56, 0.07], [1.45, 70, 0.006]], turn: 1, dip: 0.0 },
   shoulder: { path: [[1.10, 118, 0.22], [1.26, 150, 0.14], [1.32, 188, 0.05], [1.27, 222, 0.004]], turn: 1, dip: -0.06 },
   waist: { path: [[0.98, -118, 0.20], [1.06, -140, 0.12], [1.10, -162, 0.05], [1.10, -190, 0.004]], turn: -1, dip: 0.01 },
   chest: { path: [[1.02, -60, 0.24], [1.10, -52, 0.16], [1.13, -38, 0.05], [1.14, -20, 0.002]], turn: 1, dip: 0.04 },
@@ -95,7 +106,7 @@ function along(path: Spot[], u: number): Spot {
  * apuntando hacia donde avanza (`turn`: sentido, `dip`: cuánto baja). `mir` = -1 refleja el recorrido.
  */
 /** Apoyo sobre un brazo del otro en vez del torso: dónde va la muñeca, dónde los nudillos y hacia dónde mira la palma. */
-interface Hold { k: number; wrist: THREE.Vector3; knuckles: THREE.Vector3; palm: THREE.Vector3; a: THREE.Vector3; b: THREE.Vector3; r: number }
+interface Hold { k: number; wrist: THREE.Vector3; knuckles: THREE.Vector3; palm: THREE.Vector3; a: THREE.Vector3; b: THREE.Vector3; r: number; firm: number; thin: number; curl?: number[] }
 function wrap(rig: CharacterRig, side: Side, other: CharacterRig, route: Route, mir: number, u: number, w: number, pole: THREE.Vector3, dt: number, breathe = 0, droop = 0, hold?: Hold) {
   const { path, dip } = route, [h, a0, gap0] = along(path, u), key = rig.who + side, lift = raised.get(key) ?? 0, gap = gap0 + lift, arm = rig.shape.arm, sh = other.shape, palm = arm.hand + 0.006;
   // la mano rodea hasta donde el brazo alcanza con el codo algo doblado: nunca queda estirado apuntando a un lugar imposible
@@ -107,12 +118,13 @@ function wrap(rig: CharacterRig, side: Side, other: CharacterRig, route: Route, 
   // la palma es plana y la espalda curva: si el medio de la mano se hundiría, toda la mano se separa ese poco
   M.copy(T).add(S1).multiplyScalar(0.5); N.copy(S0).sub(M); const bulge = N.length(); if (bulge > 1e-4) T.addScaledVector(N, 0.8);
   if (hold) { T.lerp(hold.wrist, hold.k); S1.lerp(hold.knuckles, hold.k); }
-  solveArm(rig, side, T, pole, w, sh, dt, hold ? 0.4 : undefined, hold ? 0.35 : 1); // por detrás, la manga va entre el cabello
+  solveArm(rig, side, T, pole, w, sh, dt, hold?.firm, hold ? lerp(1, hold.thin, hold.k) : 1); // por detrás, la manga va entre el cabello
   FG.copy(S1).addScaledVector(N, hold ? 0.8 * (1 - hold.k) : 0.8).sub(rig.world(side + 'Hand', W)); sh.surface(h + dip * 0.5, (a + turn * 0.5) * RAD, 0, M); sh.surface(h + dip * 0.5, (a + turn * 0.5) * RAD, 0.1, S0); N.copy(M).sub(S0).normalize(); if (droop) { FG.normalize(); FG.y -= droop * ss(u, 0.5, 1); } if (hold) N.lerp(hold.palm, hold.k).normalize(); rig.lay(side, FG, N, w);
   // si algún punto de la mano o del antebrazo quedó bajo la ropa o el cabello, el brazo entero se despega ese poco
   const b = rig.bone(side + 'Hand'); b.updateWorldMatrix(true, false); let deep = 0, close = false; for (const p of rig.shape.palm[side].Hand) { const d = sh.inside(Q.copy(p).applyMatrix4(b.matrixWorld), 0); if (d > 0.004) close = true; deep = Math.max(deep, d - (hold ? 0.03 : 0.009)); }
   rig.world(side + 'ForeArm', EL); rig.world(side + 'Hand', W); if (!hold) for (const k of [0.4, 0.65, 0.9]) deep = Math.max(deep, sh.inside(Q.copy(EL).lerp(W, k), lerp(arm.fore, arm.wrist, k) * 0.9) - 0.008);
-  rig.grip(side, hold ? { inside: (p, r) => Math.max(sh.inside(p, r), hold.r + r - segDist(p, C3.copy(p).addScalar(1e-4), hold.a, hold.b)) } : sh, w * ss(u, 0.45, 0.85));
+  rig.grip(side, hold && hold.r ? { inside: (p, r) => Math.max(sh.inside(p, r), hold.r + r - segDist(p, C3.copy(p).addScalar(1e-4), hold.a, hold.b)) } : sh, w * ss(u, 0.45, 0.85));
+  if (hold?.curl) rig.settle(side, hold.curl, hold.k);
   raised.set(key, clamp(deep > 0 ? lift + deep * Math.min(1, 4 * dt) : close || u > 0.97 ? lift : lift - 0.05 * dt, 0, 0.028)); // ya apoyada, la mano no se reacomoda sola
 }
 export const raised = new Map<string, number>();
@@ -144,28 +156,38 @@ export function applyCouplePoses(el: CharacterRig, ella: CharacterRig, dt: numbe
   const { hands, hug, side, kiss } = runtime, h = el.root.position, s = ella.root.position; clock += dt; limbs.length = 0; solved.clear();
   E.copy(s).sub(h).setY(0).normalize();
   if (hands > 0.004) {
-    // de la mano: palma con palma entre ambos cuerpos, sin que una mano entre en la otra
-    const yaw = el.root.rotation.y; F.set(Math.sin(yaw), 0, Math.cos(yaw)); R.set(-F.z, 0, F.x);
-    const mine: Side = E.dot(R) > 0 ? 'Right' : 'Left', yaw2 = ella.root.rotation.y, hers: Side = E.x * Math.cos(yaw2) - E.z * Math.sin(yaw2) > 0 ? 'Right' : 'Left';
-    const sp = runtime.actors.el.speed, swing = Math.sin(el.stepPhase * Math.PI * 2) * 0.07 * Math.min(1, sp), half = (el.shape.arm.hand + ella.shape.arm.hand) / 2 + 0.008;
-    M.copy(h).add(s).multiplyScalar(0.5); M.y += 0.845; M.addScaledVector(F, 0.05 + swing);
-    PL.copy(F).multiplyScalar(-1).addScaledVector(E, -0.35); PL.y -= 0.2; el.reach(mine, T.copy(M).addScaledVector(E, -half), PL, hands); FG.copy(F).multiplyScalar(0.34).setY(-1); el.lay(mine, FG, E, hands);
-    PL.copy(F).multiplyScalar(-1).addScaledVector(E, 0.35); PL.y -= 0.2; ella.reach(hers, T.copy(M).addScaledVector(E, half).setY(M.y + 0.012), PL, hands); FG.copy(F).multiplyScalar(0.42).setY(-1); ella.lay(hers, FG, N.copy(E).negate(), hands); el.curl(mine, 0.2 + 0.36 * hands, 0.22 + 0.38 * hands); ella.curl(hers, 0.2 + 0.36 * hands, 0.22 + 0.38 * hands);
+    // De la mano, él a la izquierda: su palma va por delante mirando hacia atrás y la de ella por detrás mirando hacia
+    // adelante. Los dedos se cruzan en diagonal y cada mano se cierra alrededor de la otra.
+    const yaw = ella.root.rotation.y; F.set(Math.sin(yaw), 0, Math.cos(yaw)); F.addScaledVector(E, -F.dot(E)).normalize(); R.set(-F.z, 0, F.x);
+    const mine: Side = E.dot(R) > 0 ? 'Right' : 'Left', hers: Side = mine === 'Right' ? 'Left' : 'Right', G = CLASP, his = el.shape.arm, her = ella.shape.arm;
+    const swing = Math.sin(el.stepPhase * Math.PI * 2) * 0.06 * Math.min(1, runtime.actors.el.speed);
+    M.copy(h).add(s).multiplyScalar(0.5).addScaledVector(F, G.ahead + swing).addScaledVector(E, G.across); M.y += G.height + Math.abs(swing) * 0.15;
+    FG.copy(E).multiplyScalar(G.his.lean).setY(-1).addScaledVector(F, G.his.fwd).normalize(); T.copy(M).addScaledVector(FG, -his.palm * G.his.up).addScaledVector(F, his.hand + G.his.off); T.y += G.his.y;
+    PL.copy(F).multiplyScalar(-1).addScaledVector(E, -0.45); el.reach(mine, T, PL, hands); el.lay(mine, FG, N.copy(F).multiplyScalar(-1).addScaledVector(E, G.his.turn).normalize(), hands);
+    FG.copy(E).multiplyScalar(-G.her.lean).setY(-1).addScaledVector(F, G.her.fwd).normalize(); T.copy(M).addScaledVector(FG, -her.palm * G.her.up).addScaledVector(F, -her.hand - G.her.off); T.y += G.her.y;
+    PL.copy(F).multiplyScalar(-1).addScaledVector(E, 0.45); ella.reach(hers, T, PL, hands); ella.lay(hers, FG, N.copy(F).addScaledVector(E, -G.her.turn).normalize(), hands);
+    const c = (r: CharacterRig, x: Side, v: number[]) => r.curl(x, lerp(0.2, v[0], hands), lerp(0.22, v[1], hands), v[2] * hands); c(el, mine, G.his.curl); c(ella, hers, G.her.curl);
   }
   if (hug > 0.002) {
-    // De frente. Él la rodea por la espalda; ella pasa los brazos por sobre sus hombros.
+    // De frente. Él la rodea por la espalda; ella le toma el cuello y el hombro, con los codos doblados.
     const k = kiss, w = ss(hug, 0.34, 0.9), u = ss(hug, 0.26, 1), open = ss(hug, 0.04, 0.46), hers = ss(hug, 0, 0.42), br = Math.sin(runtime.finalTime * 1.4) * 0.004; R.set(-E.z, 0, E.x); // derecha de él
     const P = HOLD.el, Q2 = HOLD.ella, K1 = HOLD.kiss.el, K2 = HOLD.kiss.ella, m = (v: number[], z: number[], i: number) => lerp(v[i], z[i], k) * w;
     el.tilt('Spine02', lerp(P.low, K1.low, k) * w, 0, 0); el.tilt('Spine', lerp(P.mid, K1.mid, k) * w, 0, 0); ella.tilt('Spine02', lerp(Q2.low, K2.low, k) * w, 0, 0); ella.tilt('Spine', lerp(Q2.mid, K2.mid, k) * w, 0, 0);
-    // cabezas: abrazo = mejilla con mejilla; beso = se inclinan en sentidos opuestos
+    // cabezas: abrazo = frente con frente; beso = se inclinan en sentidos opuestos
     el.tilt('neck', m(P.neck, K1.neck, 0), m(P.neck, K1.neck, 1), m(P.neck, K1.neck, 2)); el.tilt('Head', m(P.head, K1.head, 0), m(P.head, K1.head, 1), m(P.head, K1.head, 2));
     ella.tilt('neck', m(Q2.neck, K2.neck, 0), m(Q2.neck, K2.neck, 1), m(Q2.neck, K2.neck, 2)); ella.tilt('Head', m(Q2.head, K2.head, 0), m(Q2.head, K2.head, 1), m(Q2.head, K2.head, 2));
-    for (const [n, g] of [['LeftShoulder', 1], ['RightShoulder', -1]] as const) { ella.tilt(n, 0, g * HOLD.ella.reach * w, g * 0.24 * hers); el.tilt(n, 0, g * lerp(-0.10, HOLD.el.reach, w) * open, g * -0.05 * open); } // ella sube los hombros; al rodearse, los hombros de ambos se adelantan
+    for (const [n, g] of [['LeftShoulder', 1], ['RightShoulder', -1]] as const) { ella.tilt(n, 0, g * HOLD.ella.reach * w, g * HOLD.ella.lift * hers); el.tilt(n, 0, g * lerp(-0.10, HOLD.el.reach, w) * open, g * -0.05 * open); } // ella sube los hombros; al rodearse, los hombros de ambos se adelantan
     el.shape.refresh(); ella.shape.refresh();
-    PL.copy(E).multiplyScalar(-0.1).addScaledVector(R, 0.8); PL.y = -0.8; const pR = PL.clone(); PL.copy(E).multiplyScalar(-0.1).addScaledVector(R, -0.8); PL.y = -0.8; const pL = PL.clone();
+    PL.copy(E).multiplyScalar(-0.1).addScaledVector(R, 0.8); PL.y = -1.3; const pR = PL.clone(); PL.copy(E).multiplyScalar(-0.1).addScaledVector(R, -0.8); PL.y = -1.3; const pL = PL.clone();
     wrap(el, 'Right', ella, ROUTES.hisRight, 1, u, open, pR, dt, br); wrap(el, 'Left', ella, ROUTES.hisLeft, 1, u, open, pL, dt, br);
-    PL.copy(E).multiplyScalar(0.1).addScaledVector(R, 0.8); PL.y = 0.1; const qL = PL.clone(); PL.copy(E).multiplyScalar(0.1).addScaledVector(R, -0.8); PL.y = 0.1; const qR = PL.clone();
-    wrap(ella, 'Left', el, ROUTES.herLeft, 1, u, hers, qL, dt, br, 0.5); wrap(ella, 'Right', el, ROUTES.herRight, 1, u, hers, qR, dt, br, 0.6);
+    // Sus manos terminan una en el cuello y la otra sobre el hombro de él, con los codos doblados hacia afuera.
+    const k2 = ss(u, 0.4, 1), nape = el.world('neck', new THREE.Vector3());
+    for (const x of ['Left', 'Right'] as const) {
+      const q = REST[x], g = x === 'Left' ? 1 : -1, base = el.world((x === 'Left' ? 'Right' : 'Left') + 'Arm', new THREE.Vector3()).lerp(nape, q.at), put = (v: number[]) => base.clone().addScaledVector(R, v[0] * g).addScaledVector(E, v[2]).setY(base.y + v[1]); // v: [hacia afuera, arriba, adelante]
+      const wrist = put(q.wrist), knuckles = put(q.knuckles), palm = R.clone().multiplyScalar(q.palm[0] * g).addScaledVector(E, q.palm[2]).setY(q.palm[1]).normalize(); knuckles.sub(wrist).setLength(ella.shape.arm.palm).add(wrist);
+      PL.copy(R).multiplyScalar(q.pole[0] * g).addScaledVector(E, q.pole[2]); PL.y = q.pole[1];
+      wrap(ella, x, el, x === 'Left' ? ROUTES.herLeft : ROUTES.herRight, 1, u, hers, PL.clone(), dt, br, 0, { k: k2, wrist, knuckles, palm, a: base, b: nape, r: 0, firm: 0.6, thin: 0.6, curl: q.curl });
+    }
   }
   if (side > 0.002) {
     // De costado, mirando el mar: su brazo por detrás hasta el hombro de ella; ella lo toma de la cintura.
@@ -178,7 +200,7 @@ export function applyCouplePoses(el: CharacterRig, ella: CharacterRig, dt: numbe
     PL.copy(F).multiplyScalar(-1).addScaledVector(E, 0.1); PL.y = -0.45; const p1 = PL.clone(), a = ella.world(near + 'Arm', new THREE.Vector3()), b = ella.world(near + 'ForeArm', new THREE.Vector3()), r = ella.shape.arm.upper, pal = el.shape.arm;
     const c = a.clone().lerp(b, 0.16), back = F.clone().multiplyScalar(-0.72).addScaledVector(E, 0.55).setY(0.35).normalize(), out = E.clone().multiplyScalar(0.8).addScaledVector(F, 0.5).setY(-0.3).normalize();
     const wrist = c.clone().addScaledVector(back, r + pal.wrist * 0.8), knuckles = c.clone().addScaledVector(out, r + pal.hand * 0.9); knuckles.sub(wrist).setLength(pal.palm).add(wrist);
-    wrap(el, near, ella, ROUTES.shoulder, sg, u, open, p1, dt, br, 0, { k: ss(u, 0.45, 1), wrist, knuckles, palm: c.clone().sub(wrist.clone().lerp(knuckles, 0.6)).normalize(), a, b, r });
+    wrap(el, near, ella, ROUTES.shoulder, sg, u, open, p1, dt, br, 0, { k: ss(u, 0.45, 1), wrist, knuckles, palm: c.clone().sub(wrist.clone().lerp(knuckles, 0.6)).normalize(), a, b, r, firm: 0.4, thin: 0.35 });
   }
   // los párpados bajan de a poco
   el.closeEyes = ella.closeEyes = ss(Math.max(kiss, hug * 0.92 * (1 - side)), 0.6, 0.9);

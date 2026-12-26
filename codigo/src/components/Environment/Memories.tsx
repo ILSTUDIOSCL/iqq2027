@@ -25,7 +25,7 @@ function Item({ m }: { m: Memory }) {
   const geo = useMemo(() => (m.id === 'corazon' ? puff(heart, 0.25, 0.22) : m.id === 'estrella' ? puff(star, 0.18, 0.16) : m.id === 'manos' ? new THREE.ShapeGeometry(heart, 16) : null), [m.id]);
   useFrame(({ clock }) => {
     const t = clock.elapsedTime; if (m.id === 'estrella' && g.current) { g.current.rotation.y = t * 0.9; g.current.position.y = y + 0.85 + Math.sin(t * 1.6) * 0.09; }
-    if (sp.current) { const p = runtime.actors[useGame.getState().me].pos, d = Math.hypot(p.x - m.p[0], p.z - m.p[1]); (sp.current.material as THREE.SpriteMaterial).opacity = (found ? 0.12 : 0.55 + 0.25 * Math.sin(t * 2.4 + m.p[0])) * THREE.MathUtils.smoothstep(d, 0.6, 3); sp.current.position.y = y + 1.45 + Math.sin(t * 1.3 + m.p[1]) * 0.08; }
+    if (sp.current) { const p = runtime.actors.ella.pos, d = Math.hypot(p.x - m.p[0], p.z - m.p[1]); (sp.current.material as THREE.SpriteMaterial).opacity = (found ? 0.12 : 0.55 + 0.25 * Math.sin(t * 2.4 + m.p[0])) * THREE.MathUtils.smoothstep(d, 0.6, 3); sp.current.position.y = y + 1.45 + Math.sin(t * 1.3 + m.p[1]) * 0.08; }
   });
   return (<group>
     {m.id === 'corazon' && <group ref={g} position={[m.p[0], y + (found ? 0.34 : 0.13), m.p[1]]} rotation={[-0.42, -2.2, 0.22]}><mesh geometry={geo!} scale={0.27} castShadow><meshStandardMaterial color="#d81e42" roughness={0.32} emissive="#ff2f55" emissiveIntensity={found ? 0.75 : 0.28} /></mesh></group>}

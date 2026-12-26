@@ -14,7 +14,7 @@ const shot = (): Shot => ({ p: new THREE.Vector3(), l: new THREE.Vector3() });
 export function CameraRig() {
   const { camera, size } = useThree(), s = useRef({ cur: shot(), out: shot(), from: shot(), third: shot(), t: 0, phase: 'loading' as Phase, blend: 1, sx: 0, sy: 0, run: 0, pivot: new THREE.Vector3(), init: false });
   useFrame(() => {
-    const dt = runtime.dt, st = s.current, cam = camera as THREE.PerspectiveCamera, portrait = size.width / size.height < 0.85, g = game(), me = runtime.actors[g.me], other = runtime.actors[g.me === 'el' ? 'ella' : 'el'];
+    const dt = runtime.dt, st = s.current, cam = camera as THREE.PerspectiveCamera, portrait = size.width / size.height < 0.85, g = game(), me = runtime.actors.ella, other = runtime.actors.el;
     if (st.phase !== g.phase || st.run !== g.run) { st.from.p.copy(st.cur.p); st.from.l.copy(st.cur.l); st.t = 0; st.blend = 0; st.phase = g.phase; st.run = g.run; if (g.phase === 'explore') { st.pivot.set(0, -99, 0); } }
     st.t += dt;
     // cámara en tercera persona

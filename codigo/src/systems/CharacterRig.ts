@@ -52,7 +52,7 @@ function sealLoop(src: THREE.AnimationClip) {
 const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), K = new THREE.Vector3(), D = new THREE.Vector3(), PO = new THREE.Vector3();
 
 type Bend = [number, number, number];
-const FINGERS = ['HandFingers', 'HandTips', 'HandThumb'] as const, RELAXED: Bend = [0.2, 0.22, 0], REACH: Bend[] = [[-0.35, 0.6, 0], [-0.12, 0.45, 0], [-0.85, 0.15, 0]];
+const FINGERS = ['HandFingers', 'HandTips', 'HandThumb'] as const, RELAXED: Bend = [0.2, 0.22, 0], REACH: Bend[] = [[-0.35, 0.6, 0], [-0.12, 0.45, 0], [-0.6, 0.15, 0]];
 
 export class CharacterRig {
   readonly root: THREE.Object3D;
@@ -154,6 +154,8 @@ export class CharacterRig {
     });
     this.asked[side] = fit.map((x, i) => THREE.MathUtils.lerp(RELAXED[i], x, w)) as Bend;
   }
+  /** Mezcla lo pedido con un cierre conocido de los dedos. */
+  settle(side: 'Left' | 'Right', v: number[], k: number) { this.asked[side] = (this.asked[side] ?? RELAXED).map((x, i) => THREE.MathUtils.lerp(x, v[i], k)) as Bend; }
   /** Los dedos van hacia lo pedido con suavidad; sin pedido, quedan relajados. */
   settleHands(dt: number) { const k = 1 - Math.exp(-12 * dt); for (const s of ['Left', 'Right'] as const) { const t = this.asked[s] ?? RELAXED, v = this.bend[s]; v.forEach((x, i) => (v[i] = x + (t[i] - x) * k)); this.setBend(s, v); this.asked[s] = null; } }
 

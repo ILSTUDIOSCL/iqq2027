@@ -1,14 +1,11 @@
 import { create } from 'zustand';
 import type { Memory, MemoryId } from '../world/layout';
-import type { Who } from '../systems/runtime';
 
 export type Phase = 'loading' | 'intro' | 'opening' | 'explore' | 'special' | 'final';
 export type Near = MemoryId | null;
 
 interface GameState {
   phase: Phase;
-  /** personaje que controla quien juega */
-  me: Who;
   near: Near;
   found: MemoryId[];
   card: Memory | null;
@@ -36,7 +33,7 @@ const touch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)
 const cores = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 4 : 4;
 
 export const useGame = create<GameState>((set) => ({
-  phase: 'loading', me: 'ella', near: null, found: [], card: null, holding: false, gazing: false,
+  phase: 'loading', near: null, found: [], card: null, holding: false, gazing: false,
   reveal: 0, run: 0, kiss: false, ready: false,
   volume: load('volume', 0.8), muted: load('muted', false),
   quality: touch || cores <= 4 ? 1 : 2,
